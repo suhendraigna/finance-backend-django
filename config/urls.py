@@ -14,9 +14,22 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.views import APIView
+from rest_framework.response import Response
+
+class TestAuthAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response({"message": "Kamu login"})
+
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("api/auth/", include("akun.urls")),
+    path("api/test-auth/", TestAuthAPIView.as_view()),
+    path("api/kategori/", include("kategori.urls")),
+    path("api/transaksi/", include("transaksi.urls")),
+    path("api/dashboard/", include("dashboard.urls")),
 ]
